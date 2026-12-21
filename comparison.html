@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23315948%22%20d%3D%22M18%2014C10%2015%205%2011%204%204c8-1%2013%203%2014%2010Z%22/%3E%3Cpath%20fill%3D%22%2363805a%22%20d%3D%22M19%2011C18%205%2022%202%2028%201c-1%206-4%209-9%2010Z%22/%3E%3Cg%20transform%3D%22rotate%28-27%2020%2017%29%22%3E%3Cpath%20fill%3D%22%23285441%22%20d%3D%22M1%2017a19%2019%200%200%200%2038%200Z%22/%3E%3Cpath%20fill%3D%22%23fff7dc%22%20d%3D%22M4%2016a16%2016%200%200%200%2032%200Z%22/%3E%3Cpath%20fill%3D%22%23efa82c%22%20d%3D%22M5%2016h13l-9.2%209.2A14%2014%200%200%201%205%2016Zm5.2%2010.6L19%2018v12a14%2014%200%200%201-8.8-3.4ZM21%2018l8.8%208.6A14%2014%200%200%201%2021%2030Zm1-2h13a14%2014%200%200%201-3.8%209.2Z%22/%3E%3C/g%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sour Notes · App comparison</title>
+<style>
+:root{--ink:#191c2c;--muted:#61677a;--line:#e4e5ec;--paper:#f7f8fb;--blue:#5949df;--bl:#6955eb;--ze:#fa8848;--green:#087762}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.35px;line-height:1.25;font-weight:675}h2{font-size:19px;letter-spacing:-.5px;font-weight:650}h3{font-size:16px;letter-spacing:-.24px}small,.muted,p{color:var(--muted)}small{font-size:12.5px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:9px;padding:0 14px;min-height:39px}button,select,summary{cursor:pointer;font-size:13px;font-weight:600}button,.flex,.brand,.tag,.meta,.legend,.tabs,.pill{display:inline-flex;align-items:center;gap:8px}button{justify-content:center;transition:background .15s}button:hover,.category:hover,.option:hover{background:#f3f2ff}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8270ff;outline-offset:2px}svg{width:18px;height:18px;flex:none;vertical-align:middle}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1328px;margin:auto;padding:0 4%}.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}.row{flex-wrap:wrap}.bar{height:72px}.brand{font-weight:730;font-size:21px;letter-spacing:-1px;gap:9px}.brand svg{width:34px;height:34px}nav{display:flex;gap:29px;height:100%}nav button{height:100%;border:0;border-radius:0;color:var(--muted);padding:0 3px;font-size:14px}nav button.on,nav button:hover{color:var(--blue);background:transparent;box-shadow:inset 0 -3px var(--blue)}.primary{background:#222436;color:white;border-color:transparent;padding:0 16px}.primary:hover{background:var(--blue)}main.wrap{padding-top:33px;padding-bottom:56px}.meta{color:var(--muted);font-size:13px;margin-top:9px;gap:9px;flex-wrap:wrap}.meta svg,button svg{width:16px;height:16px}.sep{width:3px;height:3px;background:#9296a7;border-radius:50%}
+.tabs{background:#ebedf3;padding:4px;border-radius:11px;gap:2px}.tabs button{background:none;border:0;padding:0 15px;min-height:34px;color:#555b70;border-radius:8px}.tabs button.on{background:white;box-shadow:0 1px 4px #27274e1e;color:var(--ink)}.tabs button:hover{color:var(--blue)}.tabs .dot{width:8px;height:8px}
+.dot{width:10px;height:10px;background:var(--c);display:inline-block;flex:none}.pill{display:inline-flex}
+.space{margin:22px 0}.link{border:none;padding:0;color:var(--blue);background:none}.op{display:grid;grid-template-columns:40px 1fr auto auto;gap:20px;align-items:center;border-top:1px solid var(--line);padding:18px 0}.op:first-child{margin-top:14px}.rank{font-size:18px;font-weight:650;color:#6258c5}.op p{margin-top:3px}.op .num{min-width:98px}.op small{display:block}.op .pill{margin-bottom:6px}.positive{color:var(--green)}.foot{margin-top:18px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filters input{min-width:130px;flex:1;cursor:text}input,select{max-width:100%}.review{border-top:1px solid var(--line);padding:19px 0;overflow-wrap:anywhere}.review .quote{margin:10px 0 6px;line-height:1.65;white-space:pre-line}.stars{color:#9d5300}.review .row{gap:6px}.review .flex{flex-wrap:wrap}mark{background:#fff0b8;color:inherit;border-radius:3px}dialog{border:none;margin:0 0 0 auto;padding:0;width:min(610px,100vw);height:100dvh;max-height:none;max-width:100%;color:inherit;box-shadow:-16px 0 50px #16162e22}dialog::backdrop{background:#17172e60}body:has(dialog[open]){overflow:hidden}.sticky{position:sticky;top:0;background:white;padding:22px 24px 10px;border-bottom:1px solid var(--line);z-index:2}.close{padding:0;width:38px}.empty{padding:38px 0;text-align:center}.empty p{margin-bottom:14px}.scroller{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:14px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}.score{display:flex;gap:20px;align-items:flex-start}.score>*{flex:1;min-width:0}.score h2{margin-bottom:10px}.score p+p{margin-top:12px}.score strong{font-size:30px;letter-spacing:-1px}.top{margin-top:23px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222436;color:white;border-radius:10px;padding:12px 18px;z-index:4}.toast:empty{display:none}#labelset button.on{background:var(--blue);color:white}#labelset{display:flex;gap:7px;flex-wrap:wrap}#raw{overflow-wrap:anywhere;margin:15px 0}summary{color:var(--blue)}[hidden]{display:none!important}
+@media(min-width:1550px){.wrap{max-width:1420px}}
+@media(max-width:1100px){.wrap{padding-inline:2.8%}.deck{gap:14px;grid-template-columns:minmax(0,1fr) 310px}.chart{padding:20px 16px}.gridrow{grid-template-columns:163px 1fr 52px 12px;gap:8px}.category .flex{gap:7px}.hero,.pad{padding:20px}.side{gap:14px}nav{gap:17px}}
+@media(max-width:930px){.bar{height:auto;flex-wrap:wrap;padding-top:14px}nav{order:3;width:100%;height:46px;justify-content:space-around;gap:6px}.deck{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.score{flex-direction:column}.score>*{width:100%}.op{gap:10px}main.wrap{padding-top:23px}.ring{width:126px;height:126px}.mix{gap:6px}}
+@media(max-width:660px){.wrap{padding-inline:14px}h1{font-size:26px}.brand{font-size:19px}.brand svg{width:30px;height:30px}nav button{font-size:12px}nav button svg{display:none}.bar{gap:8px}.deck{margin-top:16px}.tabs{width:100%}.tabs button{flex:1;padding:0 6px;min-height:38px}.meta{font-size:12px;gap:6px}.side{grid-template-columns:1fr}.gridrow{grid-template-columns:1fr 46px 14px;gap:3px 9px}.pair{grid-area:2/1/3/4;margin-left:34px}.category{padding:9px 1px;min-height:74px}.category .ico{width:26px;height:26px}.headrow{display:none}.legend{margin:11px 0}.category:first-of-type{border-top:1px solid var(--line)}.chart{padding:16px 14px}.chart h2{font-size:17px}.chart .row{gap:5px}.pad,.sticky{padding:17px}.op{grid-template-columns:1fr auto}.op .rank{display:none}.op>div:nth-child(2){grid-column:1/-1}.op .num{text-align:left}.op button{min-height:42px}.filters>*{flex:1 1 42%}.filters input{flex-basis:100%}.review small{font-size:12px}.primary{padding:0 11px}.hero{padding:23px}.mix{gap:14px}.row{gap:9px}.toast{width:max-content;max-width:90%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,button,.tabs,select,.filters,dialog,.toast,details{display:none!important}.wrap{max-width:none;padding:0}.deck{display:block}.side{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}.panel,.hero,.op,.review{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}}
+@media(max-width:660px){
+table,tbody{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+td{padding:0;border:none;font-size:13px}td:first-child{grid-column:1/-1;margin-bottom:4px}
+td:not(:first-child)::before{display:block;font-size:11px;color:var(--muted)}
+td:nth-child(2)::before{content:"Correct"}td:nth-child(3)::before{content:"Accuracy"}td:nth-child(4)::before{content:"Quote match"}td:nth-child(5)::before{content:"Median response"}
+}
+@media(max-height:570px){.sticky{position:static}}
+.tabs,.legend{flex-wrap:wrap}.tabs button,.category,.legend span,.hero,.op h3,.op p,.panel p,.panel a,.panel b,.sticky h2{overflow-wrap:anywhere;min-width:0}.tabs button{max-width:220px;height:auto}.category{padding-block:8px}.legend span{max-width:100%}.category .flex{min-width:0}.meta{flex-wrap:nowrap}.brand{color:inherit;text-decoration:none}.bar{height:auto;min-height:72px;flex-wrap:wrap}.bar nav{min-height:52px}.bar nav button{min-height:52px}.op>div{min-width:0} .hero p{max-width:100%}
+@media(max-width:660px){.brand{font-size:16px}.bar .primary{font-size:12px}.bar{padding-top:10px}.bar nav{height:52px}.tabs button{padding-block:6px}.tabs{width:100%}.legend{gap:10px}.category .flex{overflow-wrap:anywhere}.op .num{min-width:0}}
+
+:root{--ink:#211f29;--muted:#605e68;--line:#dedcd8;--paper:#fffefa;--bl:#6046c7;--ze:#c35020;--blue:#513ab9}
+body{font-size:15px;overflow-wrap:anywhere}
+header{background:var(--paper);border-color:var(--ink)}
+.wrap{max-width:1430px}button,input,select,.tabs,.tabs button{border-radius:5px}
+input,select{border-color:#c8c6c5}
+h1{font:normal clamp(30px,3.4vw,49px)/1.12 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:20px}.meta{font-size:14px}
+.panel,.hero{background:none;border:none;box-shadow:none;border-radius:0;min-width:0}
+.panel.pad,.panel>.pad{padding:18px 0}.panel.top{border-top:1px solid}
+.tabs{background:#eeede9}.tabs button.on{box-shadow:none;background:var(--ink);color:white}
+nav button{font-weight:500;background:transparent}nav button.on{font-weight:700;box-shadow:inset 0 -3px}
+a{color:var(--blue)}.pill{border-radius:2px;background:none;padding:0;color:var(--muted);font-size:13px}
+.deck{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(300px,1fr);gap:3.3%;margin:34px 0 18px;align-items:start}
+.chart{padding:0;min-width:0}.chart select{font-size:13px}
+.sheet{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) 62px 58px;align-items:center;gap:12px;width:100%;padding:12px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14px;line-height:1.38}
+.single .sheet{grid-template-columns:1.5fr 1fr 63px}.sheet>*{min-width:0}
+.heading{margin-top:15px;border-block:1px solid var(--ink);font-size:13px;font-weight:600}
+.heading small{display:block;font-weight:400;margin-top:3px}
+.category{min-height:59px;background:transparent;font-weight:500}.category[aria-pressed=true]{background:#eeebfa;box-shadow:inset 3px 0 var(--blue)}
+.category:hover{background:#f3f1ec}.value{font-weight:650}.value i{display:block;height:5px;background:var(--c);margin-top:5px}
+.num{text-align:right}.category .num{color:var(--blue);font-weight:700}
+.hero{background:#f3f0e7;padding:20px 22px;border-top:3px solid var(--ink);overflow-wrap:anywhere}
+.hero h2{font:normal 26px/1.12 Georgia;margin:7px 0 10px}
+.hero p{font-size:14px;color:#46434d}.hero blockquote{margin:8px 0;font:18px/1.4 Georgia,serif}
+.hero article{border-top:1px solid #cecabe;margin-top:16px;padding-top:14px}.hero button{margin-top:10px}
+.hero .primary{width:100%}.chart-note{display:block;margin-top:15px}.foot{border-top:1px solid var(--line);padding-top:12px}
+.review .quote{font-size:16px;max-width:86ch}.review{padding-block:22px}.review small{font-size:13px}
+.op{padding-block:24px}.op p{max-width:68ch}.op h3{font-size:18px}.op .pill{color:var(--blue)}.rank{font:28px Georgia;color:var(--muted)}
+#view>.panel p{max-width:85ch;line-height:1.65}.dot{border-radius:1px}
+@media(max-width:980px){.deck{display:block}.hero{margin-top:24px}.bar{flex-wrap:wrap;height:auto}.bar nav{height:52px}}
+@media(max-width:660px){
+.sheet{grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr)) 42px;padding:10px 4px 10px 7px;gap:7px;font-size:12px}
+.single .sheet{grid-template-columns:1.5fr 1fr 50px}.sheet small{font-size:11px}.heading .dot{display:none}
+.deck{margin-top:20px}.hero{padding:16px}.bar{gap:7px}.tabs button{max-width:none}
+.op{grid-template-columns:1fr auto}.op .num{min-width:0}.meta{font-size:13px}.bar nav{gap:2px}.bar nav button{padding:0 1px}
+}
+@media print{button.category{display:grid!important}}
+.split{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px}.split b{font-weight:600}
+@media(max-width:660px){.chart:not(.single) .sheet .num{display:none}.single .sheet .num{display:block}}
+
+/* Warm paper, dark olive type and a separate colour for each sample. */
+:root{
+ --ink:#2d3028;--muted:#666659;--line:#e1dccf;--paper:#fbf8f1;
+ --blue:#335d4e;--bl:#487968;--ze:#c06b43;--green:#386044;
+ --surface:#fffdf8;--tint:#e8eee4;--sand:#f3ede0;--edge:#cfc9ba;
+}
+body{font-family:"Segoe UI Variable Text","Segoe UI",sans-serif}
+header{background:var(--surface);border-color:var(--line)}
+.brand{font-family:Georgia,serif;font-size:23px;font-weight:normal;letter-spacing:-.9px}
+.brand svg{width:31px;height:31px}
+.bar{min-height:68px}
+nav button.on,nav button:hover{box-shadow:inset 0 -2px var(--blue)}
+nav button.on{font-weight:600}
+main.wrap{padding-top:clamp(25px,3vw,46px)}
+h1{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.045em}
+h2{letter-spacing:-.5px;font-weight:600}
+.meta{line-height:1.65}
+main .row>*,.review .flex>*,.op>*,.filters>*{min-width:0}
+input,select,button{border-color:var(--edge);background:var(--surface);border-radius:8px}
+button:hover,button.link:hover,select:hover{background:var(--tint)}
+button.link{background:transparent}
+button.primary,.tabs button.on{background:var(--blue);color:white;box-shadow:none}
+button.primary:hover{background:#27493e}
+:where(input,select,button,a,summary):focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #95603b;outline-offset:2px}
+.tabs{background:#eee9dd;border-radius:10px;padding:4px}
+.tabs button{border-radius:7px;color:#56574d}
+.tabs button.on .dot{outline:1px solid #fff9}
+.tabs button.on:hover{color:white}
+.dot{border-radius:50%;width:9px;height:9px}
+.panel.top,.heading{border-color:var(--edge)}
+.sheet{padding-inline:13px}
+.heading{font-weight:600;background:#f3eee3;border-radius:8px 8px 0 0;border-top:none}
+.category{min-height:61px}
+.category:hover{background:#f3eee3}
+.category[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 var(--bl)}
+.value i{border-radius:5px;height:5px}
+.delta{font-variant-numeric:tabular-nums}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.hero h2{font:normal 28px/1.15 Georgia;letter-spacing:-.8px;margin:10px 0}
+.hero p{color:var(--muted)}
+.hero article{border-color:var(--line);margin-top:18px;padding-top:18px}
+.hero blockquote{line-height:1.5;margin:9px 0 14px;color:#40392f}
+.hero .primary{min-height:44px}.hero button.link{min-height:32px}
+.rank{color:#936046}
+.op h3{font-weight:600}.op p{margin-top:6px}
+#view .review{display:grid;grid-template-columns:minmax(185px,23%) 1fr;gap:6px 4%}
+#view .review .row{grid-row:span 2;display:block}
+#view .review .pill{margin-top:6px}
+#view .review .quote{margin:0;max-width:75ch}
+.review .quote{line-height:1.7;font-size:15.5px}
+.review .stars{color:#995e26}.review .pill{font-weight:500}
+mark{background:#f8e6b6;border-radius:2px}
+.filters{gap:10px}.filters select,.filters input{min-height:42px}
+.filters input{flex:1 1 180px}
+.filters select{max-width:min(100%,280px)}
+#matches{font-size:13px}
+#paging{padding-block:14px;gap:8px}
+#paging button{padding:0 12px}
+#drawer{
+ --gutter:clamp(18px,4vw,32px);background:var(--surface);width:min(650px,100%);
+ box-shadow:-16px 0 60px #463b2726;overscroll-behavior:contain;
+ scroll-padding-top:88px;scrollbar-color:#cfc7b7 var(--surface);
+}
+#drawer::backdrop{background:#312e2461}
+#drawer .sticky,#drawer .pad{padding-inline:var(--gutter)}
+#drawer .sticky{background:var(--surface);position:static;padding-block:0 12px;border:0}
+#drawer .pad{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#drawer .drawerTitle{display:flex;align-items:center;gap:12px;justify-content:space-between;
+ position:sticky;top:0;z-index:3;background:var(--surface);padding:22px var(--gutter) 14px}
+#drawer h2{font:normal 27px/1.18 Georgia;letter-spacing:-.6px}
+.close{flex:none;border-radius:50%;width:40px;height:40px}
+#drawer .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 12px}
+#drawer .filters input{grid-column:1/-1}
+#drawer .filters:not(:has(#brand)){grid-template-columns:repeat(2,minmax(0,1fr))}
+#drawer .filters:has(#brand) {grid-template-columns:1.25fr 1fr 1fr}
+@media(max-width:760px){.filters #cat,.filters #brand{grid-column:1/-1}}
+@media(max-width:365px){.filters #severity,.filters #rating{grid-column:1/-1}}
+#drawer .filters>*{width:100%;max-width:none;padding-inline:10px}
+#drawer .review{padding:21px 0}
+#drawer .review .pill{display:none}
+#drawer .review .quote{margin:10px 0}
+#drawer .review .flex{gap:7px}
+#drawer .review small{font-size:12.5px}
+#drawer .sticky .row{gap:5px}
+#drawer .sticky .link{padding:0;min-height:34px}
+#drawer .review:first-child{border-color:var(--edge)}
+#drawer .empty{padding:36px 0}
+#drawer .empty p{margin-bottom:16px}
+#drawer .empty button{margin:0}
+#drawer .row small{overflow-wrap:anywhere}
+#labelset button{white-space:normal}
+@media(max-width:760px){
+ #view .review{display:block}#view .review .row{display:flex}
+ #view .review .quote{margin:9px 0}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters input{grid-column:1/-1}
+ .filters>*{width:100%;padding-inline:8px}.filters select{max-width:none}
+ .brand{font-size:19px}.brand svg{width:27px;height:27px}
+ .sheet{padding-inline:7px}.hero{padding:19px}
+ .sheet.heading{line-height:1.45}
+ #paging{justify-content:space-between}
+ td,th{white-space:normal}
+}
+@media(max-width:760px){
+ #drawer .filters,#drawer .filters:has(#brand){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #drawer .filters #brand{grid-column:1/-1}
+ #drawer .drawerTitle{padding-block:15px 10px}#drawer h2{font-size:23px}
+ .bar .primary{padding-inline:9px}.bar .brand{gap:5px}
+ .sheet{font-size:12.5px;gap:6px}
+ .tabs button{font-size:12px}
+ .hero h2{font-size:24px}
+}
+@media(max-width:365px){
+ .bar{gap:5px}.bar .brand{font-size:17px}
+ .bar .primary svg,nav button svg{display:none}
+ .bar .primary{padding-inline:7px}
+ #paging button{padding-inline:8px}
+ #drawer .filters{grid-template-columns:minmax(0,1fr)}
+ .sheet{font-size:12px}
+}
+@media(max-height:500px){#drawer .drawerTitle{position:static}}
+
+.op.plan{align-items:start;padding-block:21px}
+.plan .rank{line-height:1.15}
+.plan .num,.plan>button{align-self:start;margin-top:6px}
+.plan .pill{font-size:14px;font-weight:600;margin-bottom:4px}
+.plan .split{margin-top:9px;gap:6px 20px}
+.experiment summary{display:flex;align-items:baseline;gap:9px;list-style:none;color:var(--ink);font-size:17px;line-height:1.4;padding:5px 0;font-weight:600}
+.experiment summary::-webkit-details-marker{display:none}
+.experiment summary::before{content:'›';color:var(--blue);font:22px/1 Georgia;align-self:flex-start;transition:transform .15s}
+.experiment[open] summary::before{transform:rotate(90deg)}
+.experiment summary:hover{color:var(--blue)}
+.plan:first-of-type{margin-top:18px}
+.experiment summary small{display:inline;font-weight:500;color:var(--muted);font-size:13px}
+.experiment .detail{padding:6px 0 12px 18px}
+.detail p+p{margin-top:9px}
+.detail p b{display:block;color:var(--ink);font-size:14px}
+.detail blockquote{margin:12px 0;padding-left:16px;border-left:2px solid var(--edge);font:16px/1.5 Georgia}
+.detail footer{font:13px 'Segoe UI';margin-top:5px;color:var(--muted)}
+@media(max-width:660px){.plan .num,.plan>button{margin-top:0}.experiment summary{font-size:16px}.op.plan{gap:12px}}
+.heading small+small{margin-top:1px;text-wrap:balance}.heading{align-items:start}
+#exports{position:fixed;inset:0;margin:auto;width:min(420px,92vw);height:fit-content;max-height:90dvh;padding:22px;border-radius:16px;background:var(--surface);box-shadow:0 16px 60px #28232130}
+#exports>button{display:block;text-align:left;width:100%;margin-top:12px;padding:14px}
+.csvOptions{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.csvOptions>div{display:flex;gap:8px;margin:7px 0;flex-wrap:wrap}
+.csvOptions select{flex:1;min-width:135px}
+.csvOptions button{background:var(--blue);color:white;padding:0 12px}
+.csvOptions label{font-size:14px;font-weight:650}
+#exports>button small{display:block;font-weight:400;margin-top:4px}
+
+#paper{display:none}
+@media(max-width:550px){.bar #export{font-size:12px;padding:0 8px}.bar #export svg{display:none}}
+@page{size:A4;margin:15mm}
+@media print{
+ body>*:not(#paper){display:none!important}body{overflow:visible!important;background:white}
+ #paper{display:block;font:10pt/1.45 'Segoe UI',sans-serif;overflow-wrap:anywhere}
+ #paper h1{font-size:27pt;margin:22px 0 8px}#paper h2{font:22pt Georgia;margin:18px 0 6px}
+ #paper p{margin:7px 0}#paper .mast{font:18pt Georgia;color:var(--blue);display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--blue);padding-bottom:10px}
+ #paper .sources{display:flex;gap:20px;background:var(--sand);padding:12px;margin:14px 0}#paper .sources>div{flex:1;min-width:0}
+ #paper .take{margin:16px 0;border-left:3px solid var(--bl);padding-left:12px}
+ #paper .pr{display:grid;grid-template-columns:2fr 1.2fr 1.2fr .6fr .5fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 6px;break-inside:avoid}
+ #paper i{height:5px;display:block;margin-top:3px}#paper .ph{background:var(--tint)}
+ #paper .nextPage{break-before:page}#paper article{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;break-inside:avoid}
+ #paper .trial{margin-top:10px}#paper .trial p{margin:3px 0}#paper article .sources{font-size:9pt}
+}header .bar a.brand{color:inherit;text-decoration:none;font:normal 24px/1.15 Georgia,serif;letter-spacing:-1px;gap:7px;white-space:nowrap}
+header .brand svg{width:36px;height:36px;flex:none}
+@media(max-width:660px){header .bar a.brand{font-size:21px;gap:5px}header .brand svg{width:31px;height:31px}}
+@media(max-width:360px){header .bar a.brand{font-size:18px}header .brand svg{width:27px;height:27px}}
+.appPair{display:inline-flex;align-items:center;gap:.21em;max-width:100%;vertical-align:middle;line-height:1.18}
+.appPair span{min-width:0;overflow-wrap:anywhere}
+.appPair .appIcon{width:.72em;height:.72em;border-radius:22%;flex:none}
+#title .versus,#paper .versus{font:italic .65em/1 Georgia,serif;letter-spacing:0;color:var(--muted);margin:0 .10em;vertical-align:middle}
+#apps .appIcon{width:20px;height:20px;flex:none;border-radius:5px}
+@media(max-width:660px){#apps button{gap:5px}#apps .appIcon{width:17px;height:17px;border-radius:4px}}
+main .reportHeader{display:grid;grid-template-columns:minmax(0,1fr) fit-content(48%);align-items:start;gap:18px}
+.reportHeader #apps{justify-self:end;flex-wrap:nowrap;width:auto;max-width:100%}
+.reportHeader #apps button:first-child{flex:none}
+.reportHeader #apps button{min-width:0;white-space:normal}
+.reportHeader .meta{flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){
+ main .reportHeader{grid-template-columns:minmax(0,1fr);gap:14px}
+ .reportHeader #apps{width:100%}
+ .reportHeader #apps button{flex:1}
+}
+</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="/" aria-label="Sour Notes home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><path fill="#315948" d="M18 14C10 15 5 11 4 4c8-1 13 3 14 10Z"/><path fill="#63805a" d="M19 11C18 5 22 2 28 1c-1 6-4 9-9 10Z"/><g transform="rotate(-27 20 17)"><path fill="#285441" d="M1 17a19 19 0 0 0 38 0Z"/><path fill="#fff7dc" d="M4 16a16 16 0 0 0 32 0Z"/><path fill="#efa82c" d="M5 16h13l-9.2 9.2A14 14 0 0 1 5 16Zm5.2 10.6L19 18v12a14 14 0 0 1-8.8-3.4ZM21 18l8.8 8.6A14 14 0 0 1 21 30Zm1-2h13a14 14 0 0 1-3.8 9.2Z"/></g></svg>Sour Notes</a><nav id="nav" aria-label="Workspace"></nav><button class="primary" id="export">Export CSV</button></div></header>
+<main class="wrap" data-report-layout="9"><div class="row reportHeader"><div><h1 id="title"></h1><div class="meta" id="meta"></div></div><div class="tabs" id="apps" aria-label="Competitor"></div></div><div id="view"></div></main>
+<dialog id="drawer" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast" class="toast"></div>
+<script>
+const data=/*DATA*/;
+const {rows,categories,sample}=data,$=id=>document.getElementById(id),apps=data.names,names=['Overview','Reviews','Ideas','Method'],titles=['App comparison','Review library','What to investigate','Method'];
+// Split only residual reviews. Never let these two groups enter complaint rankings.
+const feedbackLabels=['General feedback','Unclassified']
+const feedbackNotes=['Broad reactions or off-topic text with no clear issue.','Possible issues outside the seven categories, including unclear reviews that need a closer look.']
+function residualLabel(text){
+ const clean=text.normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
+ const [general,unknown]=feedbackLabels
+ if(!/\p{L}/u.test(clean))return /\b[45]\d\d\b/.test(clean)?unknown:general
+ // Specific failure and request cues override praise or generic criticism.
+ const issue=/\b(?:cannot|cant|unable|wont|doesnt|isnt|didnt|couldnt|refus\w*|block\w*|ban\w*|fail\w*|denied|lost|missing|gone|wrong|incorrect|inaccurate|bug\w*|glitch\w*|error\w*|stuck|broken|fix|repair|issue\w*|problem\w*|crash\w*|slow|loading|lags?|lagging|scam|fraud|cheat\w*|hack\w*|spam|unsafe|unfair|disappear\w*|deleted|remove\w*|payment|money|refund\w*|charged|fees?|purchase\w*|deduct\w*|delivery|orders?|driver|late|delay\w*|damaged|customer|support|quality|network|server|performance|fps|resolution|device|desktop|compatibility|laptop|optimization|connection|crashes|hangs|freezes|takes too|sign in|sign up|profile|subscription|instructions|responses|upload|options|unable to|disconnected|constantly|every time|too many|access|login|verification|password|subscription|limits?|paywall|ads?|expensive|camera|permissions?|privacy|storage|buttons?|account|rating prompt|features?|update\w*|version|changes?|not (?:good|better) (?:in|on|with|at)|not (?:able|working|opening|correct|available|showing)|too (?:much|many)|keep\w* (?:asking|saying|getting)|please (?:add|make|change|improve|give|bring|allow|return)|bring back|return|needs? (?:a|an|more|to)|paisa|paise|nahi (?:hota|chalta|mila)|nhi (?:hota|chalta|mila)|karo please|wapas)\b/u
+ if(issue.test(clean))return unknown
+ const tokens=clean.split(/\s+/)
+ const sentiment=/\b(?:good|great|amazing|excellent|awesome|nice|love|like|super|fantastic|beautiful|best|better|favourite|favorite|wonderful|perfect|enjoy\w*|fun|happy|thank\w*|useful|helpful|recommend\w*|legit|bad|poor|worst|hate|terrible|horrible|awful|pathetic|disappoint\w*|dissatisf\w*|garbage|trash|rubbish|nonsense|useless|waste|wasting|stupid|boring|sucks?|disgust\w*|idiot\w*|bekar|bekaar|bakw\w*|bakv\w*|kharab|khrab|ghatiya|mast|ac+h+a|achhe|achhi|badiya|badhiya|faltu|ganda)\b|बहुत अच्छा|बढ़िया|बेकार|घटिया|खराब/u
+ const contrast=/\b(?:but|except|although|however|unless|because|when|after|since|lekin|magar|par)\b/u
+ if(tokens.length<=18&&sentiment.test(clean)&&!contrast.test(clean))return general
+ if(tokens.length<=26&&/\b(?:love|great|reliable|recommend|amazing|excellent|wonderful|perfect|useful)\b/.test(clean)&&!contrast.test(clean)&&!/(?:\b(?:not|no|never|dont|worse|bad|only)\b)/.test(clean))return general
+ if(tokens.length<=10&&/\b(?:download karo|love you|game khelo|must try|go for it|one star|five stars|dont like|not for me|not for you|not for us|its ok|not bad|hate it|not recommended)\b/.test(clean))return general
+ if(tokens.length<=10&&/^(?:please |pls )?(?:dont|do not|never|plz dont) (?:use|install|play|download|try)(?: (?:this|the|it|ever|again|app|game|anyone|guys))*$/.test(clean))return general
+ if(tokens.length<=8&&/\b(?:not interested|never use it again|time pass|no comments?|not worth it|third class|cartoon game|mat (?:download|khelo)|download mat|khelna mat)\b/.test(clean))return general
+ if(/^(?:[\p{L}]{1,2} |\d+ )+[\p{L}\d]{1,2}$/u.test(clean)&&tokens.length>=4)return general
+ return unknown
+}
+function partitionFeedback(report){
+ if(report.categories.at(-1)!=='Other')return
+ report.categories.splice(-1,1,...feedbackLabels)
+ for(const r of report.rows){
+  if(r.category==='Other'){
+   r.category=residualLabel(r.review_text)
+   r.feedbackRule=true
+  }
+ }
+}
+
+
+partitionFeedback(data)
+const complaintCount=categories.length-feedbackLabels.length
+
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M4 3h16q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 1-2M8 8h9M8 12h6','M4 21V4m0 1c6-5 9 4 16 0v10c-7 4-10-5-16 0','M12 2l8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5zM8 12l3 3 5-6','M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5','M3 6h18v15H3zM7 3v5m10-5v5M3 11h18','M9 6l6 6-6 6','M4 12h16m-6-6 6 6-6 6','M5 5l14 14M19 5 5 19','M12 3a9 9 0 1 0 .1 0M12 11v5m0-9v.3','M3 20h18M5 16V9m7 7V4m7 12v-5','M3 8h17m-5-5 5 5-5 5M21 16H4m5-5-5 5 5 5','M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7 5l9 5','M3 8h11a6 6 0 1 1 0 12H8M8 3L3 8l5 5','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','M12 3a9 9 0 1 0 .1 0M12 7v6l4 2','M3 3h9l10 10-9 9L3 12zM8 8h.1','M6 2h12v20H6zM10 18h4M12 6v5m0 3v.2','M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5M3 12h4v6H3zM21 12h-4v6h4','M5 12h.5M12 12h.5M19 12h.5','M3 4h18v16H3zM9 4v16m6-16v16M3 10h18'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>';
+const dot=c=>'<i class="dot" style="--c:'+c+'"></i>',color=a=>a===apps[0]?'var(--bl)':'var(--ze)',fmt=n=>n.toLocaleString('en-US'),pct=(n,i=mode?mode-1:0)=>(100*n/data.counts[i]).toFixed(1)+'%',tag=a=>'<span class="flex">'+dot(color(a))+esc(a)+'</span>',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const options=(values,first)=>'<option value="">'+first+'</option>'+values.map(a=>'<option>'+esc(a)+'</option>').join('');
+let tab=0,mode=0,order='',pool,stats,brands,filtered=[],page=0,dlg=$('drawer'),topic='',timer;
+function notify(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3500)}
+function setTab(n){tab=n;render();$('nav').children[n].focus();window.scrollTo(0,0)}
+function setMode(n){mode=n;render();$('apps').children[n].focus()}
+function period(list){const dates=list.map(r=>r.date).sort();return dates[0]===dates.at(-1)?dates[0]:dates[0]+' – '+dates.at(-1)}
+const dates=apps.map(a=>period(rows.filter(r=>r.app_name===a)));
+const analysis=data.analysis
+const requested=analysis?[analysis.provider,analysis.model].join(' · '):''
+const reported=stage=>analysis?.returned?.[stage]?.join(', ')
+const labeler=analysis?analysis.provider+' · '+(reported('labels')||analysis.model):'DeepSeek Flash'
+const method=data.rules_version===2?'Standard · '+data.profile:data.ai?'Advanced · '+labeler+(data.ai<rows.length?' + local keywords':''):data.sample_per_app?'AI categories · Local labels':'Local keyword analysis'
+function modelDetails(){
+ const category=data.category_source||'Existing preset'
+ const labels=data.rules_version===2?rows.length+' by weighted phrases':data.ai?data.ai+' by '+labeler+' · '+(rows.length-data.ai)+' by keywords':rows.length+' by keywords'
+ const draft=data.roadmap?.length?data.roadmap_source:data.roadmap_source==='failed'?'Request failed':data.roadmap_source==='insufficient'?'No proposals passed validation':'No AI draft'
+ const items=[['Categories',category],['Review labels',labels],['Ideas',draft]]
+ if(analysis){
+  items.unshift(['Selected model',requested])
+  if(analysis.region)items.push(['API region',analysis.region])
+ }
+ return '<section class="panel pad top"><h2>Analysis method</h2>'+items.map(([k,v])=>'<p><b>'+k+'</b> · '+esc(v)+'</p>').join('')+
+ (analysis?'<small>Each step shows the model ID returned by the provider when available. Otherwise it shows the selected ID.</small>':'')+'</section>'
+}
+document.title=apps.join(' vs ')+' · Sour Notes';
+const sharedDevice=apps[0].match(/ [(](Mobile|Android TV)[)]$/)?.[1]
+const sameDevice=sharedDevice && apps.every(a=>a.endsWith(' ('+sharedDevice+')'))
+const displayNames=apps.map(a=>sameDevice?a.slice(0,-sharedDevice.length-3):a)
+const concise=displayNames.map((name,i)=>{
+ const suffix=' by '+data.publishers?.[i]
+ return data.publishers?.[i]&&name.endsWith(suffix)?name.slice(0,-suffix.length):name
+})
+const labels=new Set(concise).size===apps.length?concise:displayNames
+const shortName=a=>labels[apps.indexOf(a)]||a
+const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+const sampling=data.sampling||{mode:'latest'}
+const selection={latest:'Latest reviews',range:'Newest in range',random:'Random sample'}[sampling.mode]
+const windowLabel=sampling.start?dateFormat.formatRange(new Date(sampling.start),new Date(sampling.end)).replace(/\s*–\s*/g,'–'):''
+const sampleLabel=[selection,windowLabel].filter(Boolean).join(' · ')
+const limited=(sampling.scans||[]).flatMap((scan,i)=>scan.limited?[apps[i]]:[])
+function sampleInfo(){
+ const description=sampling.mode==='random'?'Random draw without replacement from the eligible reviews found for each app.':sampling.mode==='range'?'Newest eligible reviews within the selected dates, inclusive.':'Newest eligible reviews with no date cutoff.'
+ return '<section class="panel pad top"><h2>'+esc(sampleLabel)+'</h2><p>'+description+'</p>'+
+  (sampling.scans||[]).map((scan,i)=>scan.scanned==null?'':'<p><b>'+esc(apps[i])+'</b> · '+fmt(scan.scanned)+' checked · '+fmt(scan.eligible)+' eligible · '+fmt(data.counts[i])+' selected'+(scan.limited?' · Scan limit reached':'')+'</p>').join('')+'</section>'
+}
+const sampleDates=new Map(apps.map(a=>{
+ const days=rows.filter(r=>r.app_name===a).map(r=>r.date).sort()
+ const first=new Date(days[0]),last=new Date(days.at(-1))
+ return [a,dateFormat.formatRange(first,last).replace(/\s*–\s*/g,'–')]
+}))
+function appIcon(name){
+ const src=data.icons?.[apps.indexOf(name)]
+ return /^data:image\/(jpeg|png|webp);base64,/.test(src)?'<img class="appIcon" alt="" src="'+esc(src)+'" onerror="this.remove()">':dot(color(name))
+}
+function appHeading(list){
+ return list.map(name=>'<span class="appPair">'+appIcon(name)+'<span>'+esc(shortName(name))+'</span></span>').join(' <span class="versus">vs</span> ')
+}
+function render(){
+ $('toast').textContent='';
+ brands=mode?[apps[mode-1]]:apps;pool=rows.filter(r=>brands.includes(r.app_name));
+ stats=categoryStats(pool)
+ $('nav').innerHTML=names.map((n,i)=>'<button '+(tab===i?'class="on" aria-current="page"':'')+' onclick="setTab('+i+')">'+icon(i)+n+'</button>').join('');
+ $('title').innerHTML=tab===0?appHeading(brands):tab===1?'Reviews':tab===2?'What to investigate':titles[tab];
+ const context=['Google Play '+(data.country||'IN').toUpperCase(),sameDevice?sharedDevice:'','1–3 stars']
+ if(tab===3)context.unshift(apps.map(shortName).join(' vs '))
+ context.push(sampleLabel)
+ $('meta').textContent=context.filter(Boolean).join(' · ')
+ $('meta').textContent+=' · '+(analysis&&!data.ai?'Local labels · Selected '+requested:method.replace('DeepSeek · deepseek-flash','DeepSeek Flash'))
+ $('apps').hidden=tab===3;
+ $('apps').innerHTML=['Compare',...apps].map((a,i)=>'<button class="'+(mode===i?'on':'')+'" aria-pressed="'+(mode===i)+'" onclick="setMode('+i+')">'+(i?appIcon(a):icon(11))+esc(i?shortName(a):a)+'</button>').join('');
+ work=suggestions();
+ if(tab===0)overview();if(tab===1)library();if(tab===2)roadmap();if(tab===3)evaluation();
+ if(limited.length)$('view').insertAdjacentHTML('afterbegin','<p class="top"><b>Limited coverage.</b> '+esc(limited.join(' and '))+' reached the scan limit. Only the reviews retrieved were eligible. See Method for counts.</p>')
+ if(data.experiment&&tab===3){
+ const m=data.experiment;
+ $('view').insertAdjacentHTML('afterbegin','<section class="panel pad top"><h2>Category coverage · Same 200 reviews</h2><p>Original preset '+m.preset+'% · AI categories with keywords '+m.hybrid+'% · Batched AI '+m.batch+'%</p><small>Share assigned a named category among the seven complaint categories. Accuracy requires human labels. '+data.first_pass+' passed initial validation · '+data.calls+' classification requests.</small></section>')
+ }
+ if(tab===0){
+ const partial=data.counts.some(n=>n<data.limit);
+ if(partial||data.issue)$('view').insertAdjacentHTML('afterbegin','<div class="panel pad top">'+(partial?'Partial sample. '+apps.map((a,i)=>esc(a)+' '+data.counts[i]+'/'+data.limit).join(' · ')+'. ':'')+esc(data.issue)+'</div>');
+
+ }
+
+}
+
+const totals=apps.map(a=>rows.filter(r=>r.app_name===a).length)
+let selected
+const decimal=n=>Number(n.toFixed(1))
+function categoryStats(pool){return categories.map((c,i)=>{const list=pool.filter(r=>r.category===c),counts=apps.map(a=>list.filter(r=>r.app_name===a).length),high=list.filter(r=>r.sentiment_severity==='High').length;return {i,c,counts,n:list.length,high,gap:100*Math.abs(counts[0]/data.counts[0]-counts[1]/data.counts[1])}}).sort((a,b)=>b.n-a.n);}
+function rankedStats(list=stats){return [...list].sort((a,b)=>a.i>=complaintCount||b.i>=complaintCount?a.i-b.i:order==='gap'?b.gap-a.gap:order==='high'?b.high-a.high:b.n-a.n)
+}
+function chart(){
+ const ranked=rankedStats()
+ const share=(s,i)=>100*s.counts[i]/totals[i]
+ const scale=Math.max(1,...stats.flatMap(s=>s.counts.map((_,i)=>share(s,i))))
+ $('numtitle').textContent=order==='high'?'High':'Total'
+ $('bars').innerHTML=ranked.map(s=>{
+   const values=brands.map(a=>{
+     const i=apps.indexOf(a),v=share(s,i)
+     return '<span class="value">'+decimal(v)+'%<i style="--c:'+color(a)+';width:'+100*v/scale+'%"></i></span>'
+   }).join('')
+   const gap=share(s,0)-share(s,1)
+   const label=brands.map(a=>a+' '+decimal(share(s,apps.indexOf(a)))+'%').join(', ')
+   return '<button class="category sheet" aria-controls="preview" aria-label="'+esc(s.c+', '+label+', '+s.n+' reviews').replaceAll('"','&quot;')+'" data-index="'+s.i+'" onclick="pick('+s.i+')"><span>'+esc(s.c)+'</span>'+values+(mode?'':'<span class="delta">'+(gap>0?'+':'')+decimal(gap)+'</span>')+'<span class="num">'+(order==='high'?s.high:s.n)+'</span></button>'
+ }).join('')
+ pick((ranked.find(s=>s.n)||ranked[0]).i,false)
+}
+function pick(i,manual=true){
+ if(manual && selected===i){evidence(i);return}
+ selected=i
+ for(const el of $('bars').children)el.setAttribute('aria-pressed',String(+el.dataset.index===i))
+ const s=stats.find(x=>x.i===i)
+ const matches=pool.filter(r=>r.category===s.c).sort((a,b)=>b.date.localeCompare(a.date))
+ const examples=brands.map(a=>matches.find(r=>r.app_name===a)).filter(Boolean)
+ if(examples.length===1&&matches.length>1)examples.push(matches[1])
+ $('preview').innerHTML='<small>'+s.n+' reviews · '+s.high+' marked high severity</small><h2>'+esc(s.c)+'</h2>'+(i>=complaintCount?'<p>'+feedbackNotes[i-complaintCount]+'</p>':'')+'<p>'+brands.map(a=>{const j=apps.indexOf(a);return esc(a)+' · '+s.counts[j]+' of '+totals[j]}).join('<br>')+'</p>'+
+ examples.map(r=>'<article><b>'+esc(r.app_name)+'</b> <small>'+r.rating+' ★ · '+new Date(r.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small><blockquote dir="auto">“'+esc(r.exact_quote.slice(0,175))+(r.exact_quote.length>175?'…':'')+'”</blockquote></article>').join('')+
+ (s.n?'<button class="primary" onclick="evidence('+i+')">Read '+(s.n===1?'the review':'all '+s.n+' reviews')+' '+icon(7)+'</button>':'<p>No reviews in this category.</p>')+
+ (i<complaintCount&&s.n?'<button class="link" onclick="setTab(2);document.getElementById(&quot;idea'+i+'&quot;).focus()">View ideas '+icon(7)+'</button>':'')
+ if(manual && matchMedia('(max-width:980px)').matches)evidence(i)
+}
+function overview(){
+ if(mode&&order==='gap')order=''
+ const counts=[1,2,3].map(v=>pool.filter(r=>r.rating===v).length)
+ $('view').innerHTML='<div class="deck"><section class="chart '+(mode?'single':'')+'"><div class="row"><h2>Complaints</h2><select aria-label="Sort complaint categories" id="sort"><option value="">Most reviews</option>'+(mode?'':'<option value="gap">Largest difference</option>')+'<option value="high">Most high severity</option></select></div>'+
+ '<div class="sheet heading"><span>Category</span>'+brands.map(a=>'<span>'+dot(color(a))+' '+esc(shortName(a))+'<small>'+totals[apps.indexOf(a)]+' reviews</small><small>'+esc(sampleDates.get(a))+'</small></span>').join('')+(mode?'':'<span class="delta" title="Difference in percentage points">Gap</span>')+'<span class="num" id="numtitle"></span></div><div id="bars"></div>'+
+ '<small class="chart-note">'+(mode?'Each percentage uses this app’s review count.':'A positive gap means a higher share for '+esc(apps[0])+'. A negative gap means a higher share for '+esc(apps[1])+'. Gaps are in percentage points.')+' General feedback has no clear issue. Unclassified reviews may contain issues outside these categories.</small>'+
+ '<small class="chart-note">'+counts.map((n,j)=>fmt(n)+' with '+(j+1)+(j?' stars':' star')).join(' · ')+'</small></section><aside class="hero" id="preview" aria-live="polite"></aside></div>'+foot()
+ $('sort').value=order;$('sort').onchange=ev=>{order=ev.target.value;chart()};chart()
+}
+function foot(){return '<div class="row foot"><small>'+esc(method)+' · '+fmt(rows.length)+' quotes checked against the original reviews. Category accuracy hasn’t been tested.</small><button class="link" onclick="setTab(3)">Method '+icon(7)+'</button></div>'}
+let work
+function suggestions(){
+ return categories.map((_,i)=>(data.roadmap||[]).filter(x=>x.category===i&&(!mode||x.app===mode-1)))
+}
+function priorities(list=stats){return list.filter(s=>s.i<complaintCount&&s.n).sort((a,b)=>b.n+b.high-a.n-a.high)}
+function idea(x){
+ const refs=x.refs.map(i=>rows[i])
+ return '<details class="experiment"><summary><span>'+esc(x.title)+' <small> · '+esc(apps[x.app])+'</small></span></summary>'+
+  '<div class="detail"><p>'+esc(x.finding)+'</p><p><b>Experiment</b>'+esc(x.test)+'</p><p><b>What to measure</b>'+esc(x.measure)+'</p>'+
+  refs.map(r=>'<blockquote dir="auto">'+esc(r.exact_quote)+'<footer>'+esc(r.app_name)+' · '+r.rating+' ★ · '+esc(r.date)+'</footer></blockquote>').join('')+'</div></details>'
+}
+function ideas(limit){
+ if(!priorities().length)return '<p class="space">No reviews matched the seven complaint categories. Open Reviews to read them.</p>'
+ return priorities().slice(0,limit).map((s,j)=>{
+  const split=brands.map(a=>{
+   const k=apps.indexOf(a)
+   return '<b>'+dot(color(a))+' '+esc(a)+' '+decimal(100*s.counts[k]/totals[k])+'%</b>'
+  }).join('')
+  const proposals=work[s.i].map(idea).join('')
+  return '<section class="op plan" tabindex="-1" id="idea'+s.i+'"><span class="rank">'+String(j+1).padStart(2,'0')+'</span>'+
+   '<div><span class="pill">'+esc(s.c)+'</span>'+proposals+'<div class="split">'+split+'</div></div>'+
+   '<div class="num"><strong>'+s.n+(s.n===1?' review':' reviews')+'</strong><small>'+s.high+' high severity</small></div>'+
+   '<button onclick="evidence('+s.i+')">Read reviews '+icon(7)+'</button></section>'
+ }).join('')
+}
+function roadmap(){
+ const source=data.roadmap_source
+ const note=data.roadmap?.length?'Drafted by '+esc(source)+'. Expand an idea to see the experiment, metric and supporting reviews.':
+ source==='failed'?'The selected model couldn’t draft ideas. Your review counts and excerpts are still available.':
+ source==='insufficient'?'No proposals passed the evidence checks.':'This report shows ranked complaints. Advanced includes proposed tests by default.'
+ $('view').innerHTML='<section class="panel pad top"><p>'+note+'</p><p>Ranked by review count, with high severity counted twice. Only the seven complaint categories are ranked.</p>'+ideas(7)+'</section>'+foot()
+}
+function library(i){
+ topic=i===undefined?'':categories[i];
+ const dest=topic?dlg:$('view');
+ dest.innerHTML='<section class="'+(topic?'':'panel top')+'"><div class="'+(topic?'sticky':'pad')+'"><div class="row"><h2 id="dialogTitle">'+(esc(topic)||'Search reviews')+'</h2>'+(topic?'<button class="close" aria-label="Close evidence" onclick="dlg.close()">'+icon(8)+'</button>':'')+'</div><div class="filters"><input type="search" id="q" aria-label="Search reviews" placeholder="Search review text…">'+(mode?'':'<select id="brand" aria-label="Filter app">'+options(apps,'Both apps')+'</select>')+(topic?'':'<select id="cat" aria-label="Filter category">'+options(categories,'All categories')+'</select>')+'<select id="rating" aria-label="Filter rating">'+options(['1 star','2 stars','3 stars'],'All ratings')+'</select><select id="severity" aria-label="Filter severity">'+options(['High','Medium'],'All severities')+'</select></div><div class="row"><small id="matches" aria-live="polite"></small><button class="link" id="reset">Clear filters</button></div></div><div class="pad" style="padding-top:0"><div id="list"></div><div class="row" id="paging"></div></div></section>';
+ if(topic){
+  const sticky=dest.querySelector('.sticky')
+  const heading=sticky.firstElementChild
+  heading.className='drawerTitle'
+  sticky.before(heading)
+ }
+ for(const el of dest.querySelectorAll('input,select'))el.oninput=filter;
+ $('reset').onclick=()=>{for(const el of dest.querySelectorAll('input,select'))el.value='';filter();$('q').focus()};
+ filter()
+}
+function filter(){
+ for(const id of ['cat','brand']){
+  const field=$(id)
+  if(field)field.title=field.options[field.selectedIndex]?.text||''
+ }
+ const query=$('q').value.trim().toLowerCase(),brand=$('brand')?.value,cat=topic||$('cat')?.value,rating=$('rating').value[0],sev=$('severity').value;
+ filtered=pool.filter(r=>(!brand||brand===r.app_name)&&(!cat||cat===r.category)&&(!rating||+rating===r.rating)&&(!sev||sev===r.sentiment_severity)&&r.review_text.toLowerCase().includes(query)).sort((a,b)=>b.date.localeCompare(a.date));show(0)
+}
+function show(p){
+ page=p;const start=p*10;
+ $('matches').textContent=fmt(filtered.length)+(filtered.length===1?' review':' reviews')+' · Newest first';
+ $('list').innerHTML=filtered.slice(start,start+10).map(r=>{
+ const t=r.review_text,q=r.exact_quote,i=t.indexOf(q);
+ return '<article class="review"><div class="row"><div class="flex"><b>'+tag(r.app_name)+'</b><span class="stars" aria-label="'+r.rating+' stars">'+ '★'.repeat(r.rating)+'</span><small>'+new Date(r.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div><span class="pill">'+esc(r.category)+'</span></div><div class="quote" dir="auto">'+esc(t.slice(0,i))+'<mark>'+esc(q)+'</mark>'+esc(t.slice(i+q.length))+'</div><small>'+r.sentiment_severity+' severity · Quote verified'+' · '+esc(r.method)+'</small></article>'
+ }).join('')||'<div class="empty"><h3>No matching reviews</h3><p>Try a broader search or clear the filters.</p><button onclick="$(\'reset\').click()">Show all matches</button></div>';
+ $('paging').innerHTML=filtered.length>10?'<button id="prev" '+(!p?'disabled':'')+'>Previous</button><small>Page '+(p+1)+' of '+Math.ceil(filtered.length/10)+'</small><button id="next" '+(start+10>=filtered.length?'disabled':'')+'>Next</button>':'';
+ for(const [id,step] of [['prev',-1],['next',1]])if($(id))$(id).onclick=()=>{show(p+step);if(dlg.open)dlg.scrollTop=0;else window.scrollTo(0,0);$(id).focus({preventScroll:true})}
+}
+function evidence(i){library(i);dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('click',ev=>{if(ev.target===dlg&&ev.clientX<dlg.getBoundingClientRect().left)dlg.close()});
+dlg.onclose=()=>{dlg.innerHTML='';topic=''};
+function evaluation(){
+ $('view').innerHTML=sampleInfo()+modelDetails()+'<section class="panel pad top"><h2>Where the reviews came from</h2>'+apps.map((a,i)=>'<div class="space"><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id='+data.ids[i]+'">'+esc(data.titles[i])+'</a><p>'+data.ids[i]+' · '+data.counts[i]+' of '+data.limit+' requested · '+dates[i]+'</p></div>').join('')+'<p>Google Play 1–3 star reviews, 15 or more characters, English locale. These samples can cover different periods. Each percentage uses that app’s own review count.</p></section><section class="panel pad top"><h2>Category rules</h2><p class="space"><b>Category selection</b> · '+esc(data.category_source||'Existing preset')+(data.sample_per_app?' generated seven shared themes from '+data.sample_per_app+' excerpts per app.':data.rules_version===2?' selected using Google Play details and language in both review samples.':' selected using app titles and keyword frequency across both samples.')+'</p><p>'+esc(data.issue)+'</p><p class="space">'+(data.rules_version===2?'We match common spelling variations, abbreviations and some Hindi and Hinglish phrases. Each distinct match counts once. Longer phrases outweigh individual words. Ties favor the strongest phrase, then category order. Excerpts keep the original wording. High severity flags phrases suggesting loss, safety risks or blocked access. Labels can be wrong.':'No human benchmark for this pair. We checked every quote against the review. The category can still be wrong. Local rules count keyword matches and use category order for ties. Longer terms can match word prefixes. High severity uses warning phrases such as blocked, fraud or not working.')+'</p>'+[...data.lines,...feedbackLabels.map((name,i)=>[name,feedbackNotes[i]])].map(([c,t])=>'<div class="space"><b>'+esc(c)+'</b><p>'+esc(t)+'</p></div>').join('')+'</section>'
+}
+function download(name,body,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);notify('Download requested · '+name)}
+const csvTypes=['Complaint breakdown','Reviews','Ideas','Method','App summary','Daily breakdown','All analyzed reviews','Expanded review pool']
+function csvFile(kind){
+ const clean=s=>String(s).normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').trim().replace(/[. ]+$/,'')
+ const date=data.created?.replace(' ','_').replaceAll(':','')||rows.reduce((d,r)=>r.date>d?r.date:d,'')
+ const scope=kind!==3&&kind<6&&brands.length===1?shortName(brands[0]):''
+ const subset=kind===1&&tab===1&&filtered.length!==pool.length?'Filtered '+filtered.length:''
+ const parts=['Sour Notes',apps.map(shortName).join(' vs '),(data.country||'IN').toUpperCase(),date,kind===8?"Full report":csvTypes[kind],scope,subset]
+ return parts.filter(Boolean).map(clean).join(' - ')+(kind===8?'.xlsx':'.csv')
+}
+function extraReviews(){
+ return (data.extra||[]).flatMap((list,i)=>list.map(([review_id,date,rating,review_text])=>({review_id,date,rating,review_text,app_name:apps[i],outside:true})))
+}
+function exportTable(kind,full=false){
+ const {brands,pool,stats}=full?{brands:apps,pool:rows,stats:categoryStats(rows)}:currentScope()
+
+ const legacy=!data.lines
+ const source=legacy?'DeepSeek Flash':method
+ const label=brands.map(shortName).join(' vs ')
+ const percent=(n,d)=>Math.round(10000*n/d)/100
+ const high=r=>r.sentiment_severity==='High'
+ const matching=(s,a)=>pool.filter(r=>r.category===s.c&&r.app_name===a)
+ const span=a=>{const dates=rows.filter(r=>r.app_name===a).map(r=>r.date).sort();return [dates[0],dates.at(-1)]}
+ const distribution=list=>{
+  const count=(key,value)=>list.filter(r=>r[key]===value).length
+  return [list.length?Math.round(100*list.reduce((sum,r)=>sum+Number(r.rating),0)/list.length)/100:'',
+   ...[1,2,3].map(n=>count('rating',n)),count('sentiment_severity','Low'),count('sentiment_severity','Medium'),count('sentiment_severity','High'),
+   list.length?percent(list.filter(high).length,list.length):'']
+ }
+ const metrics=['Mean rating (sample)','1 star','2 stars','3 stars','Low severity','Medium severity','High severity','High severity (%)']
+ const pkg=k=>data.ids?.[k]||(legacy?['com.grofers.customerapp','com.zeptoconsumerapp'][k]:'')
+ const meta={
+  'Comparison':apps.map(shortName).join(' vs '),'Market':(data.country||'IN').toUpperCase(),
+  'Store':'Google Play','Rating range':'1–3 stars','Selection':legacy?'Latest reviews':selection,
+  'Window start':data.sampling?.start,'Window end':data.sampling?.end,
+  'Scan limit reached for':legacy?'':limited.join(' / '),
+  'Selected provider and model':typeof requested==='string'?requested:'DeepSeek Flash','Category method':data.category_source||'Predefined categories',
+  'Review method':source,'Ideas source':legacy?'Preset suggestions':data.roadmap?.length?data.roadmap_source:'Ranked complaints only',
+  'Analysis notes':data.issue,'Report created':data.created
+ }
+ let header,records
+ if(kind===0){
+  const gap=brands.length===2
+  const keys=['Reviews','Sample size','Share (%)',...metrics,'Example review ID','Example excerpt','Earliest review','Latest review']
+  header=['Category',...(gap?['Gap (percentage points, first minus second)','Higher share']:[]),'Total reviews','Total high severity',...brands.flatMap(a=>keys.map(k=>shortName(a)+' - '+k))]
+  const periods=brands.map(span)
+  records=rankedStats(stats).map(s=>{
+   const diff=Math.round(10000*(s.counts[0]/totals[0]-s.counts[1]/totals[1]))/100
+   return [s.c,...(gap?[diff,diff===0?'Equal':shortName(apps[diff>0?0:1])]:[]),s.n,s.high,...brands.flatMap((a,i)=>{
+    const list=matching(s,a),sample=totals[apps.indexOf(a)],example=list.find(high)||list[0]
+    return [list.length,sample,percent(list.length,sample),...distribution(list),example?.review_id,example?.exact_quote,...periods[i]]
+   })]
+  })
+  meta['First app']=shortName(brands[0])
+  if(gap)meta['Second app']=shortName(brands[1])
+ }else if([1,6,7].includes(kind)){
+  const list=kind===7?[...rows,...extraReviews()]:kind===6||full?rows:tab===1?filtered:pool
+  header=['Review ID','App','Date','Rating','Category','Severity','Excerpt','Review','Review label source','Play package ID','Included in analysis','Review length (characters)','Cited in ideas','Ideas']
+  records=list.map(r=>{
+   const index=rows.indexOf(r)
+   const citations=index<0?[]:(data.roadmap||[]).filter(x=>x.refs?.includes(index))
+   return [r.review_id,shortName(r.app_name),r.date,r.rating,r.category,r.sentiment_severity,r.exact_quote,r.review_text,r.outside?'':r.feedbackRule?'Feedback rules':r.method||source,pkg(apps.indexOf(r.app_name)),r.outside?'No':'Yes',Array.from(r.review_text).length,citations.length?'Yes':'No',citations.map(x=>x.title).join(' | ')]
+  })
+ }else if(kind===4||kind===5){
+  const daily=kind===5
+  header=['App',...(daily?['Date']:['Play package ID','Publisher','Requested per app','Scanned','Eligible found','Additional reviews saved','Earliest review','Latest review']),
+   'Analyzed reviews',...metrics,'Categorized (%)','Leading complaint category','Leading category count',...categories.map(c=>'Count - '+c)]
+  records=brands.flatMap(a=>{
+   const k=apps.indexOf(a),sample=rows.filter(r=>r.app_name===a),scan=data.sampling?.scans?.[k]
+   const groups=new Map()
+   for(const r of sample){
+    const d=daily?r.date:'all'
+    if(!groups.has(d))groups.set(d,[])
+    groups.get(d).push(r)
+   }
+   return [...groups.keys()].sort().map(day=>{
+    const list=groups.get(day),counts=categories.map(c=>list.filter(r=>r.category===c).length)
+    const max=Math.max(...counts.slice(0,complaintCount)),namedTotal=counts.slice(0,complaintCount).reduce((a,b)=>a+b,0)
+    const lead=categories.slice(0,complaintCount).filter((c,i)=>max&&counts[i]===max).join(' | ')
+    return [shortName(a),...(daily?[day]:[pkg(k),data.publishers?.[k],data.limit,scan?.scanned,scan?.eligible,data.extra?.[k]?.length||0,...span(a)]),
+     list.length,...distribution(list),percent(namedTotal,list.length),lead,max,...counts]
+   })
+  })
+ }else if(kind===2){
+  header=['Rank','Category','App','App reviews in category','App sample size','Share (%)','High severity for app','Rank scope','Priority score (scope reviews + high severity)','Proposal','Finding','Test','Measure','Evidence type','Review IDs','Excerpts','Source','High severity (%)','Mean rating (sample)','1 star','2 stars','3 stars','Reviews in rank scope','High severity in rank scope']
+  records=priorities(stats).flatMap((s,i)=>brands.filter(a=>s.counts[apps.indexOf(a)]).map(a=>{
+   const k=apps.indexOf(a),list=matching(s,a),idea=data.roadmap?.find(x=>x.category===s.i&&x.app===k)
+   const refs=(idea?.refs||[]).map(n=>rows[n]).filter(r=>r&&r.app_name===a&&r.category===s.c)
+   const examples=refs.length?refs:[list.find(high)||list[0]]
+   return [i+1,s.c,shortName(a),list.length,totals[k],percent(list.length,totals[k]),list.filter(high).length,label,s.n+s.high,
+    legacy?work[s.i][0]:idea?.title,idea?.finding,legacy?work[s.i][1]:idea?.test,idea?.measure,
+    refs.length?'Cited by proposal':'Category example',examples.map(r=>r.review_id).join(' | '),examples.map(r=>r.exact_quote).join(' | '),
+    legacy?'Preset':idea?data.roadmap_source:'Ranked complaint',percent(list.filter(high).length,list.length),...distribution(list).slice(0,4),s.n,s.high]
+  }))
+ }else{
+  header=['Category','Matching terms','Category source']
+  records=data.lines.map(([category,terms])=>[category,terms,data.category_source]).concat(feedbackLabels.map((name,i)=>[name,feedbackNotes[i],'Feedback definitions']))
+ }
+ const keys=Object.keys(meta).filter(k=>meta[k])
+ return [[...header,...keys],...records.map(r=>[...r,...keys.map(k=>meta[k])])]
+}
+function currentScope(){return {brands,pool,stats}}
+function exportCsv(kind){
+ const lines=exportTable(kind)
+ const cell=x=>{
+  if(typeof x==='number')return String(x)
+  const t=String(x??'')
+  return '"'+(/^\s*[=+@-]|^[\t\r\n]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'
+ }
+ download(csvFile(kind),'\uFEFF'+lines.map(l=>l.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+
+
+$('export').innerHTML=icon(4)+'Export report';
+if(['#ideas','#roadmap'].includes(location.hash))tab=2
+render()
+</script><dialog id="exports" aria-labelledby="exportTitle">
+<div class="row"><h2 id="exportTitle">Export report</h2><button class="close" aria-label="Close export options" onclick="$('exports').close()">✕</button></div>
+<button id="pdf"><b>Print or save as PDF</b><small>Both apps, complaint breakdown, review excerpts and ideas. Choose Save as PDF in the print dialog.</small></button>
+<button id="offline"><b>Interactive report · HTML</b><small>All reviews and tabs in one file. Opens offline.</small></button>
+<button id="excel"><b>Download Excel</b><small>Both apps in one workbook, with an overview and a tab for each dataset.</small></button>
+<small id="excelError" role="alert" hidden>Couldn't create the workbook. Try again or download individual CSVs below.</small>
+<div class="csvOptions"><label for="csvKind">Spreadsheet data</label><div><select id="csvKind" aria-describedby="csvScope"></select><button id="csv">Download CSV</button></div><small id="csvScope"></small></div>
+</dialog>
+<section id="paper"></section>
+<script>
+const homeLink=document.querySelector('header .brand')
+if(location.protocol!=='file:')homeLink.href=location.origin+'/'
+else if(homeLink.getAttribute('href')==='/')homeLink.href='https://sour-notes.vercel.app/'
+const filename='Sour Notes - '+apps.join(' vs ').replace(/[^\p{L}\p{N} .-]/gu,'')
+// Browser-only OOXML export. All text is stored as literal strings, never formulas.
+async function excelPackage(files){
+ const enc=new TextEncoder(),chunks=[],directory=[]
+ const u16=n=>[n&255,(n>>>8)&255],u32=n=>[...u16(n),...u16(n>>>16)]
+ const crcTable=Array.from({length:256},(_,n)=>{
+  for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0)
+  return n
+ })
+ let offset=0,size=0
+ for(const [path,xml] of Object.entries(files)){
+  const raw=enc.encode(xml),name=enc.encode(path)
+  let crc=-1
+  for(const byte of raw)crc=(crc>>>8)^crcTable[(crc^byte)&255]
+  let bytes=raw
+  try{
+   const stream=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))
+   bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  }catch{} // ZIP also supports uncompressed entries on older browsers.
+  const info=[...u16(20),0,0,...u16(bytes===raw?0:8),0,0,33,0,...u32(~crc),...u32(bytes.length),...u32(raw.length),...u16(name.length),0,0]
+  const local=Uint8Array.from([80,75,3,4,...info,...name])
+  const entry=Uint8Array.from([80,75,1,2,20,0,...info,0,0,0,0,0,0,0,0,0,0,...u32(offset),...name])
+  directory.push(entry);chunks.push(local,bytes)
+  size+=entry.length;offset+=local.length+bytes.length
+ }
+ const count=u16(directory.length)
+ return new Blob([...chunks,...directory,Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...u32(size),...u32(offset),0,0])])
+}
+
+function reportWorkbook(){
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+ const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const xml=v=>String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/_x[0-9a-f]{4}_/gi,m=>'_x005F_'+m.slice(1)).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const col=i=>(i>=26?col(Math.floor(i/26)-1):'')+String.fromCharCode(65+i%26)
+ const tables=[4,0,2,1,5]
+ if(data.lines)tables.push(3)
+ if(data.extra?.some(g=>g.length))tables.push(7)
+ const sheets=tables.map(kind=>({name:csvTypes[kind],lines:exportTable(kind,true)}))
+ if((tab===1?filtered:pool).length<rows.length)sheets.push({name:'Filtered reviews',lines:exportTable(1)})
+ const colors=['335D4E','B9623D','37685E','576C82','7E6340','746381','506E71','814D39']
+ const files={}
+ const cell=(v,r,c,style)=>{
+  const attr=' r="'+col(c)+r+'" s="'+style+'"'
+  if(v==null||v==='')return '<c'+attr+'/>'
+  if(typeof v==='number')return '<c'+attr+'><v>'+v+'</v></c>'
+  return '<c'+attr+' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>'
+ }
+ const row=(r,h,body)=>'<row r="'+r+'" ht="'+h+'" customHeight="1">'+body+'</row>'
+ const columns=widths=>'<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>'
+ const sheet=(color,content)=>'<worksheet xmlns="'+ns+'"><sheetPr><tabColor rgb="FF'+color+'"/></sheetPr>'+content+'<pageSetup orientation="landscape"/></worksheet>'
+ const view='<sheetViews><sheetView workbookViewId="0" showGridLines="0"'
+ const fills=['335D4E','F5F3EB','FFFFFF','E0EEE7','FCE9DB','263E35']
+ const fonts=[['263E35',11],['FFFFFF',11],['FFFFFF',18],['335D4E',11],['994825',11]]
+ const styles=[[0,0],[1,2],[0,3],[0,4],[3,5],[4,6],[2,7],[3,4],[0,3,14],[0,4,14],[3,5,164],[4,6,164],[0,3,165],[0,4,165]]
+ files['xl/styles.xml']='<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="0.00%"/><numFmt numFmtId="165" formatCode="yyyy-mm-dd"/></numFmts><fonts count="'+fonts.length+'">'+fonts.map(([color,sz],i)=>'<font>'+(i?'<b/>':'')+'<sz val="'+sz+'"/><color rgb="FF'+color+'"/><name val="Calibri"/></font>').join('')+'</fonts>'+
+ '<fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fills.map(c=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+c+'"/><bgColor indexed="64"/></patternFill></fill>').join('')+'</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+styles.length+'">'+
+ styles.map(([f,b,n])=>'<xf fontId="'+f+'" fillId="'+b+'" borderId="0" numFmtId="'+(n||0)+'" xfId="0" applyAlignment="1" applyFont="1" applyFill="1" applyNumberFormat="1"><alignment vertical="center" wrapText="1"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ const summary=sheets[0].lines,summaryKeys=summary[0]
+ const value=(i,key)=>summary[i+1][summaryKeys.indexOf(key)]
+ const cover=[],merges=[]
+ function band(r,h,text,style){
+  cover.push(row(r,h,cell(text,r,0,style)))
+  merges.push('A'+r+':F'+r)
+ }
+ function line(r,h,values,style){
+  cover.push(row(r,h,values.map((v,c)=>cell(v,r,c,typeof style==='function'?style(c):style)).join('')))
+ }
+ band(1,24,'SOUR NOTES     /     GOOGLE PLAY     /     '+(data.country||'IN').toUpperCase(),1)
+ band(2,52,apps.map(shortName).join(' vs '),6)
+ band(3,32,rows.length.toLocaleString('en-US')+' analyzed reviews   ·   1–3 stars   ·   '+value(0,'Selection')+'   ·   '+value(0,'Review method'),2)
+ line(5,30,['App','Reviews','Mean rating','1 star','High severity','Categorized'],1)
+ apps.forEach((a,i)=>line(6+i,32,[shortName(a),totals[i],value(i,'Mean rating (sample)'),value(i,'1 star'),value(i,'High severity'),value(i,'Categorized (%)')/100],c=>c===5?10+i:2+i))
+ band(9,28,'Complaint share within each sample',1)
+ line(10,38,['Category',...apps.map(shortName),'Gap (pp)','Total reviews','High severity'],1)
+ sheets[1].lines.slice(1).forEach((v,i)=>{
+  const get=a=>v[sheets[1].lines[0].indexOf(shortName(a)+' - Share (%)')]/100
+  line(11+i,32,[v[0],...apps.map(get),v[1],v[3],v[4]],c=>c===1?10:c===2?11:2+i%2)
+ })
+ band(20,40,'Gap is the share for '+shortName(apps[0])+' minus the share for '+shortName(apps[1])+' in percentage points. Only the seven complaint categories count toward coverage.',2)
+ band(22,27,'Worksheets   /   Select a name to open the data',1)
+ const notes={'App summary':'Sample sizes, rating mix and category coverage','Complaint breakdown':'Compare categories and trace examples by review ID','Reviews':'All analyzed reviews, including text and labels','Ideas':'What to investigate, with supporting evidence','Daily breakdown':'Daily counts within the analyzed sample','Method':'Category definitions and matching terms','Expanded review pool':'Includes additional reviews outside the analysis','Filtered reviews':'The subset selected when you downloaded this file'}
+ const links=sheets.map(({name,lines},i)=>{
+  const r=23+i
+  line(r,26,[name,(lines.length-1)+' rows',notes[name]],c=>c===0?7:2+i%2)
+  merges.push('C'+r+':F'+r)
+  return '<hyperlink ref="A'+r+'" location="&apos;'+name+'&apos;!A1" display="'+name+'"/>'
+ })
+ if(data.issue)band(24+sheets.length,52,data.issue,5)
+ files['xl/worksheets/sheet1.xml']=sheet(colors[0],view+' /></sheetViews>'+columns([34,19,20,16,17,18])+'<sheetData>'+cover.join('')+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(ref=>'<mergeCell ref="'+ref+'"/>').join('')+'</mergeCells><hyperlinks>'+links.join('')+'</hyperlinks>')
+ sheets.forEach(({lines},i)=>{
+  const headers=lines[0]
+  const widths=headers.map(h=>/^(Review|Excerpts?|Finding|Test|Measure|Analysis notes|Matching terms)$|Example excerpt/.test(h)?55:/ID|Category|App$|Proposal|source|method|Comparison|Ideas|Leading category|provider/i.test(h)?31:Math.min(26,Math.max(15,h.length+4)))
+  const body=lines.map((values,j)=>{
+   let height=j?26:60
+   const cells=values.map((v,k)=>{
+    let style=j?2+j%2:1
+    if(j&&typeof v==='string'){
+     if(/^(Date|Window start|Window end|.*[Ee]arliest review|.*[Ll]atest review)$/.test(headers[k])&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))){
+      v=Date.parse(v)/86400000+25569;style=12+j%2
+     }else{
+      const count=v.split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/(widths[k]*.88))),0)
+      height=Math.max(height,Math.min(390,16*count+6))
+      if(headers[k]==='Severity'&&v==='High')style=5
+     }
+    }
+    return cell(v,j+1,k,style)
+   })
+   return row(j+1,height,cells.join(''))
+  }).join('')
+  files['xl/worksheets/sheet'+(i+2)+'.xml']=sheet(colors[i+1]||colors[0],view+' zoomScale="85"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="B2" sqref="B2"/></sheetView></sheetViews>'+columns(widths)+'<sheetData>'+body+'</sheetData><autoFilter ref="A1:'+col(headers.length-1)+lines.length+'"/>')
+ })
+ const names=['Overview',...sheets.map(s=>s.name)]
+ const relationships=items=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([type,path],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+type+'" Target="'+path+'"/>').join('')+'</Relationships>'
+ files['_rels/.rels']=relationships([['officeDocument','xl/workbook.xml']])
+ files['xl/workbook.xml']='<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+names.map((name,i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'
+ const parts=names.map((_,i)=>['worksheet','worksheets/sheet'+(i+1)+'.xml']).concat([['styles','styles.xml']])
+ files['xl/_rels/workbook.xml.rels']=relationships(parts)
+ files['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[...parts,['sheet.main','workbook.xml']].map(([type,path])=>'<Override PartName="/xl/'+path+'" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+type+'+xml"/>').join('')+'</Types>'
+ return excelPackage(files)
+}
+$('excel').onclick=async()=>{
+ const button=$('excel')
+ button.disabled=true
+ button.querySelector('b').textContent='Preparing workbook…'
+ $('excelError').hidden=true
+ try{
+  await new Promise(resolve=>setTimeout(resolve,30))
+  const body=await reportWorkbook()
+  download(csvFile(8),body,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+  $('exports').close()
+ }catch{
+  $('excelError').hidden=false
+ }finally{
+  button.disabled=false
+  button.querySelector('b').textContent='Download Excel'
+ }
+}
+
+
+function csvScope(){
+ const kind=Number($('csvKind').value)
+ const scope=brands.map(shortName).join(' vs ')
+ const count=tab===1?filtered.length:pool.length
+ $('csvScope').textContent=[
+  scope+' · '+(brands.length===2?'One row per category, with the share gap in percentage points.':'Counts and shares for the selected app.'),
+  scope+' · '+count+' reviews'+(tab===1?' matching your filters.':' with full text and review IDs.'),
+  scope+' · Ranked issues and supporting review IDs.',
+  'Category definitions and matching terms for both apps.',
+  scope+' · Sample sizes, ratings, severity and counts by category.',
+  scope+' · One row per app and date in the sample. Counts reflect the sample only.',
+  'Both apps · All '+rows.length+' analyzed reviews, ignoring filters.',
+  'Both apps · '+rows.length+' analyzed and '+extraReviews().length+' additional reviews. Extra reviews have no labels and do not affect results.'
+ ][kind]
+ $('csv').disabled=kind===1&&!count
+}
+$('csvKind').onchange=csvScope
+$('export').onclick=()=>{
+ $('csvKind').replaceChildren(...csvTypes.flatMap((name,i)=>{
+  if(i===3&&!data.lines||i===6&&brands.length===2&&(tab!==1||filtered.length===rows.length)||i===7&&!extraReviews().length)return []
+  return [new Option(i===1&&tab===1&&filtered.length!==pool.length?'Filtered reviews':name,i)]
+ }))
+ $('csvKind').value=String(tab)
+ csvScope()
+ $('exports').showModal()
+}
+$('csv').onclick=()=>{$('exports').close();exportCsv(Number($('csvKind').value))}
+$('offline').onclick=()=>{
+ $('exports').close()
+ const clean=document.documentElement.cloneNode(true)
+ for(const id of ['paper','view','drawer','toast','nav','apps','title','meta'])clean.querySelector('#'+id).replaceChildren()
+ clean.querySelector('#drawer').removeAttribute('open')
+ download(filename+'.html','<!doctype html>'+clean.outerHTML,'text/html;charset=utf-8')
+}
+function printReport(){
+ const groups=categories.map((c,i)=>{
+  const records=rows.filter(r=>r.category===c)
+  const values=apps.map((a,k)=>100*records.filter(r=>r.app_name===a).length/totals[k])
+  const high=records.filter(r=>r.sentiment_severity==='High').length
+  return {c,i,records,values,high,n:records.length,gap:values[0]-values[1]}
+ })
+ const named=groups.slice(0,complaintCount).filter(g=>g.n)
+ const lead=[...named].sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap))[0]
+ const top=lead&&Math.abs(lead.gap)>=.05?'<div class="take"><b>'+esc(lead.c)+'</b> had the largest gap among named complaints. '+apps.map((a,i)=>esc(shortName(a))+' '+decimal(lead.values[i])+'%').join(' vs ')+'.</div>':''
+ const heading='<div class="mast">Sour Notes <small>Google Play · '+esc((data.country||'IN').toUpperCase())+' · 1–3 stars</small></div>'
+ const methodText=typeof method==='string'?method:'DeepSeek Flash'
+ const sampleText=typeof sampleLabel==='string'?sampleLabel:'Latest reviews'
+ const warning=(data.sampling?.scans||[]).some(g=>g.limited)?' Scan limit reached. Coverage may be incomplete.':''
+ const intro=heading+'<h1>'+appHeading(apps)+'</h1><p>'+esc(sampleText)+' · '+esc(methodText)+'</p>'+
+ '<div class="sources">'+apps.map((a,k)=>'<div><b>'+esc(shortName(a))+'</b><br>'+totals[k]+' reviews · '+esc(sampleDates.get(a))+'</div>').join('')+'</div>'+top
+ const chart='<div class="pr ph"><b>Category</b>'+apps.map(a=>'<b>'+esc(shortName(a))+'</b>').join('')+'<b>Gap</b><b>Total</b></div>'+
+ [...named.sort((a,b)=>b.n-a.n),...groups.slice(complaintCount)].map(g=>'<div class="pr"><span>'+esc(g.c)+'</span>'+g.values.map((v,k)=>'<span>'+decimal(v)+'%<i style="width:'+v+'%;background:var(--'+(k?'ze':'bl')+')"></i></span>').join('')+'<span>'+(decimal(g.gap)>0?'+':'')+decimal(g.gap)+'</span><span>'+g.n+'</span></div>').join('')
+ const notes='<p>General feedback has no clear issue. Unclassified reviews need a closer look. Gap in percentage points, first app minus second. Shares use each app’s own sample. '+[1,2,3].map(n=>rows.filter(r=>r.rating===n).length+' rated '+n+'★').join(' · ')+'.</p><p>These are selected low-rated reviews. They do not represent all users.'+esc(warning+' '+(data.issue||''))+'</p>'
+ const ideas=named.sort((a,b)=>b.n+b.high-a.n-a.high).map((g,j)=>{
+  const drafts=(data.roadmap||[]).filter(x=>x.category===g.i)
+  const preset=typeof work!=='undefined'&&typeof work[g.i]?.[0]==='string'?work[g.i]:null
+  const tests=drafts.map(x=>'<div class="trial"><b>'+esc(shortName(apps[x.app]))+' · '+esc(x.title)+'</b><p>'+esc(x.finding)+'</p>'+esc(x.test)+'<p><b>Measure</b> '+esc(x.measure)+'</p></div>').join('')||(preset?'<p><b>'+esc(preset[0])+'</b> '+esc(preset[1])+'</p>':'')
+  const quotes=apps.map((a,k)=>{
+   const ref=drafts.find(x=>x.app===k)?.refs?.[0]
+   const r=rows[ref]||g.records.find(r=>r.app_name===a)
+   return r?'<div><b>'+esc(shortName(a))+' · '+r.rating+'★ · '+esc(r.date)+'</b><br>“'+esc(r.exact_quote.slice(0,185))+(r.exact_quote.length>185?'…':'')+'”</div>':''
+  }).join('')
+  return '<article><h3>'+(j+1)+'. '+esc(g.c)+'</h3><small>'+g.n+' reviews · '+g.high+' high severity</small>'+tests+'<div class="sources">'+quotes+'</div></article>'
+ }).join('')
+ $('paper').innerHTML=intro+chart+notes+'<div class="nextPage">'+heading+'<h2>What to investigate</h2><p>'+esc(apps.map(shortName).join(' vs '))+' · High severity counts twice. Only the seven complaint categories are ranked.'+(data.roadmap?.length?' Proposals by '+esc(data.roadmap_source)+'.':'')+'</p>'+ideas+'</div>'
+}
+const priorTitle=document.title
+window.addEventListener('beforeprint',()=>{if(!$('paper').childElementCount)printReport()})
+window.addEventListener('afterprint',()=>{document.title=priorTitle;$('paper').replaceChildren()})
+$('pdf').onclick=()=>{$('exports').close();document.title=filename;printReport();Promise.all([...$('paper').querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>window.print())}
+</script></body></html>
